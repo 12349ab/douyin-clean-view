@@ -7,6 +7,7 @@
 ## 效果图
 
 ![效果图 1：整屏只剩视频](screenshots/shot-1.jpg)
+
 ![效果图 2：上下滑动换片](screenshots/shot-2.jpg)
 
 ## 功能
