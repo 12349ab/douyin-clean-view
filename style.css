@@ -1,0 +1,157 @@
+/* 抖音净屏 v6 · DouyinCleanView — 样式
+ *
+ * 铁律：绝不改视频元素的尺寸/位置/结构。
+ * 只做「隐藏」，而且用 opacity/visibility 隐藏，不改布局，所以：
+ *   - 视频播放管线不被打断（不会卡第一帧、不会串音）
+ *   - 上下滑动的吸附与滚动容器不变，正常换下一条
+ */
+
+/* ==================== 隐藏站点 UI（只加不撤） ==================== */
+[data-dyc-hide] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ==================== 结构规则：播放器里除「画面链路」外，天生不可见 ====================
+ * 站点换片后会重建控制条，新节点一插进来就命中这条规则，
+ * 不用等 JS 抓（JS 慢一帧，那一帧就是你会看到的闪现）。
+ *
+ * 注意 video / canvas / iframe / img 一律放行：直播会中途把画面节点整个换掉
+ * （canvas 重挂、video 换片源），若把它一起藏了就是「过一会儿黑屏」。
+ */
+.dyc-screen > :not(video):not(canvas):not(iframe):not(img):not(.dyc-keep),
+.dyc-keep > :not(video):not(canvas):not(iframe):not(img):not(.dyc-keep) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ==================== Alt+F：裁切成铺满 ==================== */
+video.dyc-cover-el {
+  object-fit: cover !important;
+}
+
+/* ==================== 净屏态页面 ==================== */
+html.dyc-on {
+  background: #000 !important;
+}
+
+html.dyc-on body {
+  background: #000 !important;
+}
+
+/* ==================== 悬浮按钮 ==================== */
+#dyc-root {
+  --dyc-top: 50%;
+  position: fixed !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
+  contain: none !important;
+  transform: none !important;
+  filter: none !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif !important;
+}
+
+#dyc-root .dyc-pill {
+  position: fixed !important;
+  top: 14px !important;
+  right: 14px !important;
+  transform: translateY(0) scale(1);
+  transition: transform .22s cubic-bezier(.22,.8,.24,1), background .18s ease;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 10px 14px !important;
+  box-sizing: border-box !important;
+  border-radius: 12px !important;
+  background: rgba(18, 18, 20, .6) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .42) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  letter-spacing: .4px !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .4) !important;
+}
+
+#dyc-root .dyc-pill:hover {
+  opacity: 1 !important;
+  background: rgba(18, 18, 20, .9) !important;
+}
+
+#dyc-root .dyc-ico {
+  font-size: 12px !important;
+  opacity: .9 !important;
+  display: inline-block !important;
+}
+
+#dyc-root .dyc-txt {
+  display: inline-block !important;
+  transition: opacity .18s ease !important;
+}
+
+/* 净屏生效中：默认彻底隐藏，鼠标靠近右上角才出来 */
+#dyc-root.dyc-active .dyc-pill {
+  background: rgba(254, 44, 85, .62) !important;
+  border-color: rgba(255, 255, 255, .26) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-6px) scale(.96) !important;
+}
+
+#dyc-root.dyc-active.dyc-reveal .dyc-pill {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) scale(1) !important;
+  background: rgba(254, 44, 85, .92) !important;
+}
+
+/* 提示气泡 */
+#dyc-root .dyc-toast {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 8% !important;
+  transform: translate(-50%, 14px);
+  padding: 9px 16px !important;
+  border-radius: 999px !important;
+  background: rgba(0, 0, 0, .62) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+  color: #fff !important;
+  font-size: 12.5px !important;
+  line-height: 1.1 !important;
+  letter-spacing: .4px !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity .22s ease, transform .22s ease !important;
+}
+
+#dyc-root .dyc-toast.dyc-show {
+  opacity: 1 !important;
+  transform: translate(-50%, 0);
+}
+
+/* 静置隐藏鼠标指针 */
+html.dyc-nocursor,
+html.dyc-nocursor * {
+  cursor: none !important;
+}
+
+html.dyc-nocursor #dyc-root .dyc-pill,
+#dyc-root .dyc-pill {
+  cursor: pointer !important;
+}
+
+
+

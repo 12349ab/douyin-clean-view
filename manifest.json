@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "抖音清屏 · 只留视频",
+  "version": "1.3.4",
+  "description": "网页版抖音一键清屏：不碰视频元素，只隐藏控件与页面杂物，整屏只留视频，上下滑动照常。按钮自动收纳到右边缘，鼠标靠近边缘即重现。快捷键 Alt+C。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "抖音清屏（Alt+C）",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.douyin.com/*",
+        "https://douyin.com/*",
+        "https://www.iesdouyin.com/*",
+        "https://live.douyin.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["style.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
+
+
+
+
+
+
+
+
+
